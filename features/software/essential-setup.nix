@@ -1,16 +1,16 @@
-{ configuration, library, packages, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   # --- [ Feature Toggle Check ] ---------------------------------
-  feature-settings = configuration.manage-dots.software.essentials;
+  feature-settings = config.manage-dots.software.essentials;
 in {
   # --- [ Feature Implementation ] ---------------------------------
-  config = library.mkIf feature-settings.enable {
+  config = lib.mkIf feature-settings.enable {
     # --- [ Shell Configuration ] ---------------------------------
     programs.fish.enable = true;
 
     # --- [ Core Utility Packages ] ---------------------------------
-    environment.systemPackages = with packages; [
+    environment.systemPackages = with pkgs; [
       wget
       curl
       git

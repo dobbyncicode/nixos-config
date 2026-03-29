@@ -1,8 +1,8 @@
-{ configuration, library, packages, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   # --- [ Feature Toggle Options ] ---------------------------------
-  options.manage-dots = with library; {
+  options.manage-dots = with lib; {
     desktop.hyprland.enable = mkEnableOption "Hyprland Desktop Environment";
     audio.pipewire.enable = mkEnableOption "Pipewire Audio System";
     appearance.fonts.enable = mkEnableOption "System Fonts";

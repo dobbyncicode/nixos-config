@@ -1,4 +1,4 @@
-{ configuration, library, packages, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   # --- [ Bootloader Configuration ] ---------------------------------
@@ -8,5 +8,5 @@
   };
 
   # --- [ Kernel Selection ] ---------------------------------
-  boot.kernelPackages = packages.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 }

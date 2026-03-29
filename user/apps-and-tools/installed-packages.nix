@@ -1,9 +1,10 @@
-{ configuration, library, packages, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   # --- [ Graphical Application Selection ] ---------------------------------
-  home.packages = with packages; [
+  home.packages = with pkgs; [
     brave
     gemini-cli
+    thunar
   ];
 }

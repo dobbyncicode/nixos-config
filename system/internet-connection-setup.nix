@@ -1,4 +1,4 @@
-{ configuration, library, packages, hostname, ... }:
+{ config, lib, pkgs, hostname, ... }:
 
 {
   # --- [ Networking Core ] ---------------------------------

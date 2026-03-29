@@ -1,4 +1,4 @@
-{ configuration, library, packages, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   # --- [ System Components ] ---------------------------------

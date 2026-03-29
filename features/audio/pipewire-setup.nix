@@ -1,11 +1,11 @@
-{ configuration, library, packages, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   # --- [ Feature Toggle Check ] ---------------------------------
-  feature-settings = configuration.manage-dots.audio.pipewire;
+  feature-settings = config.manage-dots.audio.pipewire;
 in {
   # --- [ Feature Implementation ] ---------------------------------
-  config = library.mkIf feature-settings.enable {
+  config = lib.mkIf feature-settings.enable {
     # --- [ Audio Engine Setup ] ---------------------------------
     services.pipewire = {
       enable = true;

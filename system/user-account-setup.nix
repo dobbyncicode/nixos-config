@@ -1,4 +1,4 @@
-{ configuration, library, packages, username, ... }:
+{ config, lib, pkgs, username, ... }:
 
 {
   # --- [ User Regional Settings ] ---------------------------------
@@ -9,7 +9,7 @@
   # --- [ User Account Privileges ] ---------------------------------
   users.users.${username} = {
     isNormalUser = true;
-    shell = packages.fish;
+    shell = pkgs.fish;
     extraGroups = [
       "wheel"
       "networkmanager"

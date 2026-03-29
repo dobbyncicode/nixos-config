@@ -1,4 +1,4 @@
-{ configuration, library, packages, username, ... }:
+{ config, lib, pkgs, username, ... }:
 
 {
   # --- [ User Profile Basics ] ---------------------------------

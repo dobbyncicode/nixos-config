@@ -1,17 +1,17 @@
-{ configuration, library, packages, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   # --- [ Feature Toggle Check ] ---------------------------------
-  feature-settings = configuration.manage-dots.appearance.fonts;
+  feature-settings = config.manage-dots.appearance.fonts;
 in {
   # --- [ Feature Implementation ] ---------------------------------
-  config = library.mkIf feature-settings.enable {
+  config = lib.mkIf feature-settings.enable {
     # --- [ Essential Font Selection ] ---------------------------------
-    fonts.packages = with packages; [
+    fonts.packages = with pkgs; [
       nerd-fonts.jetbrains-mono
       nerd-fonts.symbols-only
       noto-fonts
-      noto-fonts-emoji
+      noto-fonts-color-emoji
       noto-fonts-cjk-sans
     ];
   };

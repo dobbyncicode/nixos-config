@@ -1,20 +1,20 @@
-{ configuration, library, packages, username, ... }:
+{ config, lib, pkgs, username, ... }:
 
 let
   # --- [ Feature Toggle Check ] ---------------------------------
-  feature-settings = configuration.manage-dots.desktop.hyprland;
+  feature-settings = config.manage-dots.desktop.hyprland;
 
   # --- [ Configuration Path ] ---------------------------------
   active-path = "my-personal-dotfiles";
-  dots = path: configuration.home-manager.users.${username}.lib.file.mkOutOfStoreSymlink "/home/${username}/nixos-config/user/${active-path}/${path}";
+  dots = path: config.home-manager.users.${username}.lib.file.mkOutOfStoreSymlink "/home/${username}/nixos-config/user/${active-path}/${path}";
 in {
   # --- [ Feature Implementation ] ---------------------------------
-  config = library.mkIf feature-settings.enable {
+  config = lib.mkIf feature-settings.enable {
     # --- [ System Level Setup ] ---------------------------------
     programs.hyprland.enable = true;
     
     # --- [ Required Packages ] ---------------------------------
-    environment.systemPackages = with packages; [
+    environment.systemPackages = with pkgs; [
       kitty
       waybar
       rofi
@@ -34,5 +34,5 @@ in {
         ".config/hypr".source = dots "hypr";
       };
     };
-  }
+  };
 }
