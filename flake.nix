@@ -21,13 +21,13 @@
 			};
 
 			modules = [
-				./configuration.nix
+				./main-system-config.nix
 
 				home-manager.nixosModules.home-manager {
 					home-manager = {
 						useGlobalPkgs = true;
 						useUserPackages = true;
-						users.${username} = import ./user/dotfile-manager.nix;
+						users.${username} = import ./user/personal-config-files.nix;
 						extraSpecialArgs = {
 							inherit username;
 						};
